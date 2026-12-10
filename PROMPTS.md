@@ -1,0 +1,15 @@
+# Notice 101 prompts
+
+## 1
+
+build the project with `TASKS.md` following `AGENT.md`
+
+## 2
+
+Read AGENTS.md and docs/Assessment_Brief.pdf. First give me your plan and any conflicts you see. Then create the folder structure, light and dark theme, spacing extension, go_router with one route, easy_localization (en, bn) with a language switch, assets in pubspec, and an empty Notices screen.
+
+Check: app runs; language and system dark mode both work.
+
+## 3
+
+check `docs\Assessment_Brief.pdf` also

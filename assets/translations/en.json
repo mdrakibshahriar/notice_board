@@ -1,0 +1,13 @@
+{
+  "app": {
+    "title": "Notice Board"
+  },
+  "language": {
+    "choose": "Choose language",
+    "english": "English",
+    "bangla": "Bangla"
+  },
+  "notices": {
+    "empty": "No notices"
+  }
+}
