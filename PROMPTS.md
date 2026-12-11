@@ -13,3 +13,7 @@ Check: app runs; language and system dark mode both work.
 ## 3
 
 check `docs\Assessment_Brief.pdf` also
+
+## 21
+
+separate everything from notice screen to make it clean like put it in widgets some items
