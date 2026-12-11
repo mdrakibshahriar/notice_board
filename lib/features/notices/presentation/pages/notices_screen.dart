@@ -72,22 +72,22 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
               ),
             ],
           ),
-          if (kDebugMode)
-            PopupMenuButton<_DebugMenuAction>(
-              tooltip: debugMenuLabel,
-              onSelected: (_) {
-                ref.read(debugFailureSwitchProvider).failNextRequest();
-                ScaffoldMessenger.of(context)
-                    .showSnackBar(SnackBar(content: Text(failureArmedMessage)));
-              },
-              itemBuilder: (_) => [
-                PopupMenuItem(
-                  value: _DebugMenuAction.failNextRequest,
-                  child: Text(failNextLabel),
-                ),
-              ],
-              icon: const Icon(Icons.bug_report_outlined),
-            ),
+          // if (kDebugMode)
+          //   PopupMenuButton<_DebugMenuAction>(
+          //     tooltip: debugMenuLabel,
+          //     onSelected: (_) {
+          //       ref.read(debugFailureSwitchProvider).failNextRequest();
+          //       ScaffoldMessenger.of(context)
+          //           .showSnackBar(SnackBar(content: Text(failureArmedMessage)));
+          //     },
+          //     itemBuilder: (_) => [
+          //       PopupMenuItem(
+          //         value: _DebugMenuAction.failNextRequest,
+          //         child: Text(failNextLabel),
+          //       ),
+          //     ],
+          //     icon: const Icon(Icons.bug_report_outlined),
+          //   ),
         ],
       ),
       body: Padding(

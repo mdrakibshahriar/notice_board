@@ -4,9 +4,11 @@ A one-screen Flutter app showing a notice list from a mock API (no real backend)
 
 ## Screenshots
 
-| English | Bangla | Expanded notice |
-| --- | --- | --- |
+| English                                                  | Bangla                                                  | Expanded notice                                 |
+| -------------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------- |
 | ![Notices list in English](screenshots/home_page_en.png) | ![Notices list in Bangla](screenshots/home_page_bn.png) | ![Expanded notice](screenshots/notice_page.png) |
+| Exam Filter                                              | Retry                                                   |
+| ![Exam Filter in English](screenshots/exams_filter.png)  | ![Retry in English](screenshots/retry.png)              |
 
 ## Run
 
