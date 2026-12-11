@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/theme.dart';
-import '../../domain/notice.dart';
+import '../../domain/entities/notice.dart';
 
 class NoticeCard extends StatelessWidget {
   const NoticeCard({super.key, required this.notice, required this.serverTime});

@@ -5,9 +5,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/theme.dart';
 import '../../../../core/mock_failure_switch.dart';
-import '../../domain/notice_filter.dart';
-import '../../domain/notices_view_state.dart';
+import '../../domain/value_objects/notice_filter.dart';
 import '../controller/notices_controller.dart';
+import '../state/notices_view_state.dart';
 import '../widgets/notice_filters.dart';
 import '../widgets/notice_list.dart';
 import '../widgets/notice_loading_states.dart';

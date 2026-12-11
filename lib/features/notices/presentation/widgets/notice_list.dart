@@ -2,8 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/theme.dart';
-import '../../domain/notice_filter.dart';
-import '../../domain/notices_view_state.dart';
+import '../../domain/value_objects/notice_filter.dart';
+import '../state/notices_view_state.dart';
 import 'notice_card.dart';
 
 class NoticeList extends StatelessWidget {

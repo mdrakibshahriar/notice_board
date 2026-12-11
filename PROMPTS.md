@@ -17,3 +17,7 @@ check `docs\Assessment_Brief.pdf` also
 ## 21
 
 separate everything from notice screen to make it clean like put it in widgets some items
+
+## 22
+
+organise every files in data and domain to proper architecture

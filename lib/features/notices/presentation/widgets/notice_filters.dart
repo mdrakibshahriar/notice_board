@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/theme.dart';
-import '../../domain/notice_filter.dart';
+import '../../domain/value_objects/notice_filter.dart';
 
 class NoticeFilters extends StatelessWidget {
   const NoticeFilters({
