@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,9 +31,19 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
     final viewState = noticesState.value;
     final selectedFilter = viewState?.selectedFilter ?? NoticeFilter.all;
     final unreadCount = viewState?.unreadCount ?? 0;
+    final canMarkAllRead =
+        viewState != null &&
+        unreadCount > 0 &&
+        !viewState.isMarkingAllRead &&
+        !viewState.hasPendingReadSaves;
     final chooseLanguageLabel = context.tr('language.choose');
     final englishLabel = context.tr('language.english');
     final banglaLabel = context.tr('language.bangla');
+    final markAllReadLabel = context.tr(
+      MediaQuery.sizeOf(context).width < 360
+          ? 'actions.markAllReadCompact'
+          : 'actions.markAllRead',
+    );
     final debugMenuLabel = context.tr('debug.menu');
     final failNextLabel = context.tr('debug.failNext');
     final failureArmedMessage = context.tr('debug.failureArmed');
@@ -41,6 +53,11 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
       appBar: AppBar(
         title: Text(context.tr('app.title')),
         actions: [
+          TextButton(
+            key: const ValueKey('mark-all-read-button'),
+            onPressed: canMarkAllRead ? () => unawaited(_markAllRead()) : null,
+            child: Text(markAllReadLabel),
+          ),
           PopupMenuButton<Locale>(
             tooltip: chooseLanguageLabel,
             onSelected: context.setLocale,
@@ -112,5 +129,24 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(SnackBar(content: Text(context.tr('errors.refreshFailed'))));
+  }
+
+  Future<void> _markAllRead() async {
+    final markedRead = await ref
+        .read(noticesControllerProvider.notifier)
+        .markAllRead();
+    if (!mounted || markedRead) {
+      return;
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(context.tr('errors.markAllReadFailed')),
+        action: SnackBarAction(
+          label: context.tr('actions.retry'),
+          onPressed: () => unawaited(_markAllRead()),
+        ),
+      ),
+    );
   }
 }

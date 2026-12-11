@@ -9,5 +9,12 @@
   },
   "notices": {
     "empty": "কোনো নোটিস নেই"
+  },
+  "actions": {
+    "markAllRead": "সব পঠিত হিসেবে চিহ্নিত করুন",
+    "markAllReadCompact": "সব পঠিত"
+  },
+  "errors": {
+    "markAllReadFailed": "সব নোটিস পঠিত হিসেবে চিহ্নিত করা যায়নি।"
   }
 }

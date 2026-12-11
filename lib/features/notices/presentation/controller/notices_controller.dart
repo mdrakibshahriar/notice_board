@@ -74,6 +74,10 @@ class NoticesController extends _$NoticesController {
       }
     }
 
+    if (current.isMarkingAllRead) {
+      return true;
+    }
+
     final noticeExists = current.feed.notices.any(
       (notice) => notice.id == noticeId,
     );
@@ -90,7 +94,13 @@ class NoticesController extends _$NoticesController {
     }
 
     _pendingReadIds.add(noticeId);
-    state = AsyncData(_withReadFlag(current, noticeId, true));
+    state = AsyncData(
+      _withReadFlag(
+        current,
+        noticeId,
+        true,
+      ).copyWith(hasPendingReadSaves: true),
+    );
 
     try {
       await ref.read(noticesRepositoryProvider).markRead(noticeId);
@@ -105,7 +115,83 @@ class NoticesController extends _$NoticesController {
       return false;
     } finally {
       _pendingReadIds.remove(noticeId);
+      final latest = state.value;
+      if (latest != null) {
+        state = AsyncData(
+          latest.copyWith(hasPendingReadSaves: _pendingReadIds.isNotEmpty),
+        );
+      }
     }
+  }
+
+  Future<bool> markAllRead() async {
+    NoticesViewState? current = state.value;
+    if (current == null) {
+      try {
+        current = await future;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    if (current.isMarkingAllRead || current.hasPendingReadSaves) {
+      return false;
+    }
+
+    final unreadIds = current.feed.notices
+        .where((notice) => !notice.isRead)
+        .map((notice) => notice.id)
+        .toSet();
+    if (unreadIds.isEmpty) {
+      return true;
+    }
+
+    _pendingReadIds.addAll(unreadIds);
+    state = AsyncData(
+      _withReadFlags(
+        current,
+        unreadIds,
+        true,
+      ).copyWith(isMarkingAllRead: true, hasPendingReadSaves: true),
+    );
+
+    try {
+      await ref.read(noticesRepositoryProvider).markAllRead();
+      _locallyReadIds.addAll(unreadIds);
+      return true;
+    } catch (_) {
+      final latest = state.value;
+      if (latest != null) {
+        state = AsyncData(_withReadFlags(latest, unreadIds, false));
+      }
+      return false;
+    } finally {
+      _pendingReadIds.removeAll(unreadIds);
+      final latest = state.value;
+      if (latest != null) {
+        state = AsyncData(
+          latest.copyWith(
+            isMarkingAllRead: false,
+            hasPendingReadSaves: _pendingReadIds.isNotEmpty,
+          ),
+        );
+      }
+    }
+  }
+
+  NoticesViewState _withReadFlags(
+    NoticesViewState viewState,
+    Set<String> noticeIds,
+    bool isRead,
+  ) {
+    final notices = viewState.feed.notices
+        .map(
+          (notice) => noticeIds.contains(notice.id)
+              ? notice.copyWith(isRead: isRead)
+              : notice,
+        )
+        .toList();
+    return viewState.copyWith(feed: viewState.feed.copyWith(notices: notices));
   }
 
   NoticesViewState _withReadFlag(

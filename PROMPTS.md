@@ -21,3 +21,7 @@ separate everything from notice screen to make it clean like put it in widgets s
 ## 22
 
 organise every files in data and domain to proper architecture
+
+## 23
+
+add a text button in actions for mark all as read

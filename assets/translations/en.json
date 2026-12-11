@@ -9,5 +9,12 @@
   },
   "notices": {
     "empty": "No notices"
+  },
+  "actions": {
+    "markAllRead": "Mark all read",
+    "markAllReadCompact": "Mark all"
+  },
+  "errors": {
+    "markAllReadFailed": "Couldn't mark all notices as read."
   }
 }

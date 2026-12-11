@@ -91,6 +91,72 @@ void main() {
     expect(repository.loadCount, 1);
   });
 
+  testWidgets('mark all read updates notices and disables while saving', (
+    tester,
+  ) async {
+    final completer = Completer<int>();
+    final repository = _FakeNoticesRepository((_) async => _feed())
+      ..onMarkAllRead = () => completer.future;
+    await _pumpApp(tester, repository);
+
+    final button = find.byKey(const ValueKey('mark-all-read-button'));
+    expect(tester.widget<TextButton>(button).onPressed, isNotNull);
+
+    await tester.tap(button);
+    await tester.pump();
+
+    expect(repository.markAllReadCallCount, 1);
+    expect(tester.widget<TextButton>(button).onPressed, isNull);
+    expect(find.text('New'), findsNothing);
+
+    completer.complete(1);
+    await _pumpFrames(tester);
+
+    expect(tester.widget<TextButton>(button).onPressed, isNull);
+  });
+
+  testWidgets('mark all read is disabled when there are no unread notices', (
+    tester,
+  ) async {
+    final feed = _feed(
+      notices: _feed().notices
+          .map((notice) => notice.copyWith(isRead: true))
+          .toList(),
+    );
+    final repository = _FakeNoticesRepository((_) async => feed);
+    await _pumpApp(tester, repository);
+
+    expect(
+      tester
+          .widget<TextButton>(
+            find.byKey(const ValueKey('mark-all-read-button')),
+          )
+          .onPressed,
+      isNull,
+    );
+    expect(repository.markAllReadCallCount, 0);
+  });
+
+  testWidgets('failed mark-all rolls back and offers retry', (tester) async {
+    final repository = _FakeNoticesRepository(
+      (_) async => _feed(),
+      failNextMarkAllRead: true,
+    );
+    await _pumpApp(tester, repository);
+
+    await tester.tap(find.byKey(const ValueKey('mark-all-read-button')));
+    await _pumpFrames(tester);
+
+    expect(find.text("Couldn't mark all notices as read."), findsOneWidget);
+    expect(find.text('New'), findsOneWidget);
+
+    await tester.tap(find.text('Retry'));
+    await _pumpFrames(tester);
+
+    expect(repository.markAllReadCallCount, 2);
+    expect(find.text('New'), findsNothing);
+  });
+
   testWidgets('category chips filter loaded notices without reloading', (
     tester,
   ) async {
@@ -437,12 +503,19 @@ NoticesFeed _feed({List<Notice>? notices}) {
 }
 
 class _FakeNoticesRepository implements NoticesRepository {
-  _FakeNoticesRepository(this._load, {this.failNextMarkRead = false});
+  _FakeNoticesRepository(
+    this._load, {
+    this.failNextMarkRead = false,
+    this.failNextMarkAllRead = false,
+  });
 
   final Future<NoticesFeed> Function(int call) _load;
   int loadCount = 0;
   int markReadCallCount = 0;
+  int markAllReadCallCount = 0;
   bool failNextMarkRead;
+  bool failNextMarkAllRead;
+  Future<int> Function()? onMarkAllRead;
 
   @override
   Future<NoticesFeed> getNotices({bool unreadOnly = false}) {
@@ -461,6 +534,11 @@ class _FakeNoticesRepository implements NoticesRepository {
 
   @override
   Future<int> markAllRead() async {
-    throw UnimplementedError();
+    markAllReadCallCount++;
+    if (failNextMarkAllRead) {
+      failNextMarkAllRead = false;
+      throw StateError('internal test error');
+    }
+    return await (onMarkAllRead?.call() ?? Future<int>.value(1));
   }
 }
