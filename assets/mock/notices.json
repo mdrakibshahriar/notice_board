@@ -1,0 +1,126 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_006",
+      "category": "classes",
+      "title_en": "Science class moved online",
+      "title_bn": "বিজ্ঞান ক্লাস অনলাইনে হবে",
+      "body_en": "Today's science class will take place online at 3 PM.",
+      "body_bn": "আজকের বিজ্ঞান ক্লাস বিকাল ৩টায় অনলাইনে অনুষ্ঠিত হবে।",
+      "published_at": "08:30:00",
+      "is_read": false
+    },
+    {
+      "id": "n_007",
+      "category": "exams",
+      "title_en": "Final exam schedule published",
+      "title_bn": "চূড়ান্ত পরীক্ষার সময়সূচি প্রকাশিত",
+      "body_en": "The final exam schedule is available from the student office.",
+      "body_bn": "চূড়ান্ত পরীক্ষার সময়সূচি শিক্ষার্থী দপ্তর থেকে সংগ্রহ করুন।",
+      "published_at": "10:20:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "Library hours extended",
+      "title_bn": "লাইব্রেরির সময় বাড়ানো হয়েছে",
+      "body_en": "The library will remain open until 8 PM this week.",
+      "body_bn": "এই সপ্তাহে লাইব্রেরি রাত ৮টা পর্যন্ত খোলা থাকবে।",
+      "published_at": "12:10:00",
+      "is_read": true,
+      "days_ago": 2
+    },
+    {
+      "id": "n_009",
+      "category": "exams",
+      "title_en": "Bring your student ID",
+      "title_bn": "শিক্ষার্থী পরিচয়পত্র সঙ্গে আনুন",
+      "body_en": "A valid student ID is required to enter the examination hall.",
+      "body_bn": "পরীক্ষার হলে প্রবেশের জন্য বৈধ শিক্ষার্থী পরিচয়পত্র লাগবে।",
+      "published_at": "13:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_010",
+      "category": "classes",
+      "title_en": "Extra mathematics session",
+      "title_bn": "গণিতের অতিরিক্ত ক্লাস",
+      "body_en": "An extra mathematics session is scheduled for Thursday at 2 PM.",
+      "body_bn": "বৃহস্পতিবার দুপুর ২টায় গণিতের অতিরিক্ত ক্লাস হবে।",
+      "published_at": "15:00:00",
+      "is_read": true,
+      "days_ago": 1
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Campus water maintenance",
+      "title_bn": "ক্যাম্পাসে পানি সরবরাহের কাজ",
+      "body_en": "Water service in the east building will be paused from 1 to 2 PM.",
+      "body_bn": "পূর্ব ভবনে দুপুর ১টা থেকে ২টা পর্যন্ত পানি সরবরাহ বন্ধ থাকবে।",
+      "published_at": "17:15:00",
+      "is_read": false
+    },
+    {
+      "id": "n_012",
+      "category": "exams",
+      "title_en": "Practical exam materials",
+      "title_bn": "ব্যবহারিক পরীক্ষার উপকরণ",
+      "body_en": "Please bring your lab coat and calculator to Friday's practical exam.",
+      "body_bn": "শুক্রবারের ব্যবহারিক পরীক্ষায় ল্যাব কোট ও ক্যালকুলেটর সঙ্গে আনুন।",
+      "published_at": "18:40:00",
+      "is_read": true
+    }
+  ]
+}

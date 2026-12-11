@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "Notice Board"
+    "title": "Notices"
   },
   "language": {
     "choose": "Choose language",
@@ -8,13 +8,53 @@
     "bangla": "Bangla"
   },
   "notices": {
-    "empty": "No notices"
+    "detailTitle": "Notice details",
+    "message": "Message",
+    "publishedAt": "Published at {}",
+    "empty": "No notices yet.",
+    "allCaughtUp": "You're all caught up.",
+    "noMatches": "No notices match these filters.",
+    "new": "New"
+  },
+  "filters": {
+    "all": "All",
+    "unread": "Unread"
+  },
+  "categories": {
+    "classes": "Classes",
+    "exams": "Exams",
+    "general": "General"
   },
   "actions": {
+    "retry": "Retry",
     "markAllRead": "Mark all read",
     "markAllReadCompact": "Mark all"
   },
   "errors": {
+    "loadTitle": "Couldn't load notices",
+    "loadMessage": "Check your connection and try again.",
+    "refreshFailed": "Couldn't refresh notices. Your list is unchanged.",
+    "markReadFailed": "Couldn't mark this notice as read.",
     "markAllReadFailed": "Couldn't mark all notices as read."
+  },
+  "debug": {
+    "menu": "Debug options",
+    "failNext": "Fail the next request once",
+    "failureArmed": "The next load or save will fail once."
+  },
+  "relativeTime": {
+    "justNow": "Just now",
+    "minutesAgo": {
+      "one": "{} minute ago",
+      "other": "{} minutes ago"
+    },
+    "hoursAgo": {
+      "one": "{} hour ago",
+      "other": "{} hours ago"
+    },
+    "daysAgo": {
+      "one": "{} day ago",
+      "other": "{} days ago"
+    }
   }
 }
